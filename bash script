@@ -1,0 +1,21 @@
+#!/bin/bash
+
+# 1. Define the search pattern and output file
+PATTERN="CRITICAL"
+OUTPUT="today_errors.txt"
+
+# 2. Perform the search and redirect it to $OUTPUT. We use -H to ensure the filename is always printed 
+grep -H "$PATTERN" *.log > "$OUTPUT" 2> /dev/null
+
+grep ________ > ________
+
+# 3. Check if the output file is empty or contains data
+# -s checks if a file exists and has a size greater than zero
+if [ -s "$OUTPUT" ]; then
+    echo "Report generated in $OUTPUT"
+else
+    # 4. If empty, print the healthy message and remove the empty file
+    echo "Everything is fine, you can rest.."
+    # Using -f (force) prevents the script from crashing if the file doesn't exist
+    rm -f "$OUTPUT"
+fi
